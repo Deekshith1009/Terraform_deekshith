@@ -15,7 +15,7 @@ npm install
 cat > /etc/systemd/system/flask.service <<EOF
 [Service]
 WorkingDirectory=/opt/app/backend
-ExecStart=/opt/app/backend/venv/bin/python app.py
+ExecStart=/opt/app/backend/venv/bin/gunicorn -b 0.0.0.0:5000 app:app
 Restart=always
 [Install]
 WantedBy=multi-user.target
@@ -24,6 +24,7 @@ EOF
 cat > /etc/systemd/system/express.service <<EOF
 [Service]
 WorkingDirectory=/opt/app/frontend
+Environment=BACKEND_URL=http://localhost:5000
 ExecStart=/usr/bin/node server.js
 Restart=always
 [Install]
